@@ -1,3 +1,6 @@
+import 'package:api_rest_cifo/api_rest_cifo.dart';
+
 void main(List<String> args) {
-  print("Hola Mundo desde mi paquete");
+  //getReqRespService();
+  getSingleUser(2);
 }
