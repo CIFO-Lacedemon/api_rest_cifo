@@ -66,8 +66,10 @@ void getSingleUser(int id) async {
   });
 }
 
-Future<Persona> getSingleUserObjetct() async {
-  Persona myPersona = Persona(id: 3, email: 'email');
+Future<Persona?> getSingleUserObjetct(int id) async {
+  return null;
+}
 
-  return myPersona;
+Future<List<Persona>> getListPersonasObject() async {
+  return [];
 }
