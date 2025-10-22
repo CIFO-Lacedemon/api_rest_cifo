@@ -1,0 +1,20 @@
+import 'package:api_rest_cifo/api_keys.dart';
+
+class ReqResUrl {
+  static String urlStringGetSingleUserTest(int id) =>
+      "https://reqres.in/api/users/$id";
+
+  static String urlStringGetSingleUserProd(int id) =>
+      "https://reqres.in/api/users/$id";
+
+  static String urlStringListPersonasTest = "https://reqres.in/api/users";
+
+  static Map<String, String> headers = {
+    //Si la api requiere de autenticación
+    'x-api-key': ApiKeys.apiKey,
+  };
+
+  static Map<String, String> errorControl = {'404': 'Error Fatal'};
+
+  // static String myToken = MyToken.token();
+}

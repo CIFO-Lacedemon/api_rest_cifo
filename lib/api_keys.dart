@@ -1,3 +1,3 @@
 class ApiKeys {
-  static String apiKey = "";
+  static String apiKey = 'reqres-free-v1';
 }

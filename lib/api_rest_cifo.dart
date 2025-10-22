@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:api_rest_cifo/classes/ejercicio_reqres/error_control.dart';
 import 'package:api_rest_cifo/classes/ejercicio_reqres/persona.dart';
+import 'package:api_rest_cifo/urls.dart';
 import 'package:http/http.dart' as http;
 
 void getReqRespService() async {
@@ -67,9 +69,64 @@ void getSingleUser(int id) async {
 }
 
 Future<Persona?> getSingleUserObjetct(int id) async {
-  return null;
+  String urlString = ReqResUrl.urlStringGetSingleUserProd(id);
+
+  Uri url = Uri.parse(urlString);
+
+  Persona? persona;
+
+  try {
+    await http.get(url, headers: ReqResUrl.headers).then((http.Response res) {
+      // print(url);
+      // print(res);
+      final bodyString = res.body;
+      // print(bodyString);
+
+      final body = jsonDecode(bodyString);
+
+      // print("${body['data']}");
+
+      persona = Persona.fromJson(body['data']);
+
+      // print(persona);
+    });
+  } catch (e) {
+    // persona = Persona(
+    //   id: 0,
+    //   email: '',
+    //   errorControl: ErrorControl(
+    //     statusCode: 404,
+    //     errorMessage: 'Esta peticion ha fallado',
+    //   ),
+    // );
+    print('$e');
+  }
+
+  return persona;
 }
 
 Future<List<Persona>> getListPersonasObject() async {
-  return [];
+  String urlString = ReqResUrl.urlStringListPersonasTest;
+
+  Uri url = Uri.parse(urlString);
+
+  List<Persona> personas = [];
+
+  try {
+    await http.get(url, headers: ReqResUrl.headers).then((http.Response res) {
+      final bodyString = res.body;
+
+      final body = jsonDecode(bodyString);
+
+      final List<dynamic> data = body['data'];
+
+      personas = data.map((element) {
+        return Persona.fromJson(element);
+      }).toList();
+    });
+  } catch (e) {
+    print('$e');
+  }
+
+  return personas;
 }

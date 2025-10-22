@@ -1,9 +1,12 @@
+import 'package:api_rest_cifo/classes/ejercicio_reqres/error_control.dart';
+
 class Persona {
   final int id;
   final String email;
   final String? firstName;
   final String? lastName;
   final String? avatar;
+  final ErrorControl? errorControl;
 
   Persona({
     required this.id,
@@ -11,6 +14,7 @@ class Persona {
     this.firstName,
     this.lastName,
     this.avatar,
+    this.errorControl,
   });
 
   factory Persona.fromJson(Map<String, dynamic> json) {
