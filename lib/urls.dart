@@ -19,4 +19,7 @@ class ReqResUrl {
   static Map<String, String> errorControl = {'404': 'Error Fatal'};
 
   // static String myToken = MyToken.token();
+
+  static String urlGetCountry(String nombre) =>
+      "https://restcountries.com/v3.1/name/$nombre";
 }

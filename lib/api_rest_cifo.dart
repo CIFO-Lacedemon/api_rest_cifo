@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:api_rest_cifo/classes/ejercicio_paises/country.dart';
 import 'package:api_rest_cifo/classes/ejercicio_reqres/persona.dart';
 import 'package:api_rest_cifo/classes/ejercicio_reqres/resource.dart';
 import 'package:api_rest_cifo/urls.dart';
@@ -152,4 +153,26 @@ Future<List<Resource>> getListResourcesObject() async {
     print('$e');
   }
   return resources;
+}
+
+Future<Country?> getListCountriesObjetc(String nombre) async {
+  String urlString = ReqResUrl.urlGetCountry(nombre);
+
+  Uri url = Uri.parse(urlString);
+
+  Country? country;
+
+  try {
+    await http.get(url).then((http.Response res) {
+      final bodyString = res.body;
+      final body = jsonDecode(bodyString);
+
+      List<dynamic> myResponse = body;
+      country = Country.fromJson(myResponse.first);
+    });
+  } catch (e) {
+    print('$e');
+  }
+
+  return country;
 }
