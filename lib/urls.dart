@@ -14,6 +14,8 @@ class ReqResUrl {
     'x-api-key': ApiKeys.apiKey,
   };
 
+  static String urlStringResource = "https://reqres.in/api/resource";
+
   static Map<String, String> errorControl = {'404': 'Error Fatal'};
 
   // static String myToken = MyToken.token();

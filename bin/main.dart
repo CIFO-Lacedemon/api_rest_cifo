@@ -1,5 +1,6 @@
 import 'package:api_rest_cifo/api_rest_cifo.dart';
 import 'package:api_rest_cifo/classes/ejercicio_reqres/persona.dart';
+import 'package:api_rest_cifo/classes/ejercicio_reqres/resource.dart';
 
 void main(List<String> args) async {
   //getReqRespService();
@@ -9,7 +10,7 @@ void main(List<String> args) async {
 
   // print(myPersona?.email ?? '');
 
-  List<Persona> personas = await getListPersonasObject();
-
-  print(personas.length);
+  //List<Persona> personas = await getListPersonasObject();
+  List<Resource> resources = await getListResourcesObject();
+  print(resources.length);
 }

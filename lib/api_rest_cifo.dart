@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:api_rest_cifo/classes/ejercicio_reqres/error_control.dart';
 import 'package:api_rest_cifo/classes/ejercicio_reqres/persona.dart';
+import 'package:api_rest_cifo/classes/ejercicio_reqres/resource.dart';
 import 'package:api_rest_cifo/urls.dart';
 import 'package:http/http.dart' as http;
 
@@ -129,4 +129,27 @@ Future<List<Persona>> getListPersonasObject() async {
   }
 
   return personas;
+}
+
+Future<List<Resource>> getListResourcesObject() async {
+  String urlString = ReqResUrl.urlStringResource;
+  Uri url = Uri.parse(urlString);
+
+  List<Resource> resources = [];
+  try {
+    await http.get(url, headers: ReqResUrl.headers).then((http.Response res) {
+      final bodyString = res.body;
+
+      final body = jsonDecode(bodyString);
+
+      final List<dynamic> data = body['data'];
+
+      resources = data.map((element) {
+        return Resource.fromJson(element);
+      }).toList();
+    });
+  } catch (e) {
+    print('$e');
+  }
+  return resources;
 }
